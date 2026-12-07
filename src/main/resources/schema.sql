@@ -68,6 +68,7 @@ CREATE TABLE IF NOT EXISTS Appointment (
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     CONSTRAINT fk_appointment_doctor
+
         FOREIGN KEY (doctor_id)
         REFERENCES Doctor(doctor_id)
         ON DELETE RESTRICT
@@ -94,3 +95,11 @@ CREATE TABLE IF NOT EXISTS User (
                               ON DELETE RESTRICT
                               ON UPDATE CASCADE
 );
+
+ALTER TABLE `User`
+    ADD COLUMN doctor_id BIGINT NULL,
+    ADD CONSTRAINT uk_user_doctor
+        UNIQUE (doctor_id),
+    ADD CONSTRAINT fk_user_doctor
+        FOREIGN KEY (doctor_id)
+            REFERENCES Doctor(doctor_id);
