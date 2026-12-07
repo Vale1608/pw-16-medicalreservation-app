@@ -31,6 +31,10 @@ public class User {
     @JoinColumn(name = "patient_id", unique = true)
     private Patient patient;
 
+    @OneToOne
+    @JoinColumn(name = "doctor_id", unique = true)
+    private Doctor doctor;
+
     public User() {
     }
 
